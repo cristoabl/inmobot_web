@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InmoBot - Inteligencia Artificial para Bienes Raíces</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+        
+        :root {
+            --bg-color: #0F1218;
+            --text-color: #E2E8F0;
+            --accent-color: #10B981; /* Verde WhatsApp / Confianza */
+            --glass-bg: rgba(15, 18, 24, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            /* Usando la imagen que generamos de fondo arquitectural */
+            background-image: linear-gradient(to right, rgba(15, 18, 24, 0.95) 0%, rgba(15, 18, 24, 0.6) 100%), url('file:///C:/Users/crist/.gemini/antigravity/brain/e3e573e0-f8d9-441f-94c9-be323d6ac989/inmobot_hero_bg_1772416085881.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: #000;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+            background: #0ea5e9;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            text-align: left;
+            z-index: 2;
+            animation: fadeIn 1s ease-out;
+            margin-right: auto;
+            margin-left: 5%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #cbd5e1;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        /* Glass Cards Section */
+        .features {
+            padding: 6rem 5%;
+            background: #0B0E14;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            font-weight: 800;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.1);
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            text-align: center;
+            border-radius: 50%;
+        }
+
+        .glass-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .glass-card p {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* The Problem Section */
+        .problem-section {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, #0B0E14 0%, var(--bg-color) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .problem-container {
+            max-width: 1000px;
+            background: rgba(255, 50, 50, 0.02);
+            border: 1px solid rgba(255, 50, 50, 0.1);
+            border-radius: 30px;
+            padding: 4rem;
+            text-align: center;
+        }
+
+        .problem-list {
+            text-align: left;
+            margin-top: 2rem;
+            display: inline-block;
+        }
+
+        .problem-list li {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #cbd5e1;
+        }
+
+        .problem-list li::before {
+            content: '❌';
+            font-size: 1.2rem;
+        }
+
+        /* Chat Demo Mockup */
+        .chat-container {
+            display: flex;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .chat-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .chat-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .chat-text p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .chat-mockup {
+            flex: 1;
+            min-width: 350px;
+            max-width: 450px;
+            background: #111b21;
+            border-radius: 24px;
+            border: 8px solid #2a3942;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .chat-header {
+            background: #202c33;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #2a3942;
+        }
+
+        .chat-avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: black;
+            font-size: 1.2rem;
+        }
+
+        .chat-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            /* WhatsApp dark background default pattern */
+            background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+            background-size: cover;
+            min-height: 400px;
+        }
+
+        .bubble {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            position: relative;
+            line-height: 1.4;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .bubble.bot {
+            background: #202c33;
+            color: #e9edef;
+            align-self: flex-start;
+            border-top-left-radius: 0;
+        }
+
+        .bubble.user {
+            background: #005c4b;
+            color: #e9edef;
+            align-self: flex-end;
+            border-top-right-radius: 0;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 8rem 5%;
+            text-align: center;
+            background: var(--glass-bg);
+            border-top: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: 1;
+        }
+
+        footer {
+            padding: 2rem;
+            text-align: center;
+            color: #64748b;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            background: #0B0E14;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .hero-content { margin-left: 0; text-align: center; }
+            .problem-container { padding: 2rem; }
+            .chat-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav">
+        <div class="logo">🏠 Inmo<span>Bot</span></div>
+        <a href="#contacto" class="btn-primary">Cotizar Servicio</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Dejá de perder tiempo con prospectos<br>no calificados.</h1>
+            <p>Construimos Asistentes de Inteligencia Artificial para WhatsApp que capturan, perfilan y agendan reuniones con clientes reales, 24/7. Enfocate en mostrar propiedades, dejá que la IA haga las preguntas incómodas.</p>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 2rem;">
+                <a href="#demo" class="btn-primary" style="padding: 15px 35px; font-size: 1.1rem;">Ver cómo funciona</a>
+                <a href="#beneficios" class="btn-primary" style="background: transparent; border: 1px solid var(--accent-color); color: var(--accent-color); padding: 15px 35px; font-size: 1.1rem;">Conocer Beneficios</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="problem-section">
+        <div class="problem-container">
+            <h2 class="section-title" style="margin-bottom: 1rem;">¿Tus asesores pasan el 80% del día chateando en WhatsApp?</h2>
+            <p style="color: #94a3b8; font-size: 1.1rem;">Conocemos el negocio desde adentro. Sabemos exactamente dónde se quema el tiempo (y el dinero).</p>
+            <ul class="problem-list">
+                <li>Acostarse a las 2 AM respondiendo "Precio?" y "Info porfa".</li>
+                <li>Hacer visitas con clientes que aún no tienen el dinero ni crédito aprobado.</li>
+                <li>Perder un interesado real (caliente) porque estabas manejando y tardaste en responder.</li>
+                <li>Inquilinos que piden ver la casa pero no cuentan con recibo de sueldo o garantías.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="beneficios" class="features">
+        <h2 class="section-title">El Empleado del Mes.<br>Todos los meses.</h2>
+        <div class="cards-grid">
+            <div class="glass-card">
+                <div class="card-icon">⚡</div>
+                <h3>Atención 24/7 Real</h3>
+                <p>A las 3 de la mañana o el domingo de asado. InmoBot responde en 2 segundos brindando atención inmediata cuando el cliente tiene la intención de compra más alta.</p>
+            </div>
+            <div class="glass-card">
+                <div class="card-icon">🎯</div>
+                <h3>Perfilado Inteligente</h3>
+                <p>No más recorridos inútiles. La IA pregunta sutilmente por el presupuesto, la zona, y si necesitan Apto Crédito o tienen garantías, ANTES de pasarte el contacto.</p>
+            </div>
+            <div class="glass-card">
+                <div class="card-icon">📅</div>
+                <h3>Agenda Automática</h3>
+                <p>Cuando la IA detecta un cliente "Caliente" (con el dinero en mano o pre-aprobado), le envía automáticamente tu link de Calendly para coordinar la visita y ahorrarte la gestión.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="demo" class="problem-section" style="background: var(--bg-color);">
+        <div class="chat-container">
+            <div class="chat-text">
+                <h2>No responde como robot.<br><span style="color: var(--accent-color);">Piensa como Vendedor.</span></h2>
+                <p>Olvidate de los viejos bots de botones ("Presione 1 para Ventas"). InmoBot lee el contexto, entiende expresiones argentinas, y negocia la información de forma completamente natural.</p>
+                <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--accent-color); padding: 15px; border-radius: 0 10px 10px 0;">
+                    <p style="margin: 0; color: #fff; font-size: 0.95rem;">"El bot logró filtrar a todos los curiosos. Ahora mis asesores solo tienen la reunión de cierre. Duplicamos nuestras firmas mensuales."</p>
+                </div>
+            </div>
+            
+            <div class="chat-mockup">
+                <div class="chat-header">
+                    <div class="chat-avatar">AI</div>
+                    <div style="text-align: left;">
+                        <div style="font-weight: 600; color: white;">Alex - Asesor InmoBot</div>
+                        <div style="font-size: 0.8rem; color: #10B981;">Escribiendo...</div>
+                    </div>
+                </div>
+                <div class="chat-body" id="chatbox">
+                    <div class="bubble user">Hola, vi un cartel en Nueva Córdoba. ¿Sigue disponible?</div>
+                    <div class="bubble bot">¡Hola! Soy Alex de InmoBot 🏠. Vi que nos escribiste por una propiedad. ¿Me contás si estás buscando comprar, alquilar o vender para poder ayudarte mejor?</div>
+                    <div class="bubble user">Quería alquilar, tengo hasta 1.000.000 mensual</div>
+                    <div class="bubble bot">¡Genial! Opciones de alquiler en Nueva Córdoba por ese presupuesto tenemos varias muy lindas. ¿Disponés de recibo de sueldo o alguna garantía propietaria para presentar?</div>
+                    <div class="bubble user">Sí, tengo 3 recibos de sueldo listos.</div>
+                    <div class="bubble bot">¡Impecable! Cumplís con los requisitos perfectos. Te dejo el link de un asesor para que vean el catálogo y coordinen las visitas: [Agenda InmoBot] 📅</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="cta-section">
+        <div class="cta-glow"></div>
+        <h2>Sistematizá tu Inmobiliaria Hoy</h2>
+        <p style="color: #cbd5e1; font-size: 1.2rem; margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto; position: relative; z-index: 2;">Construido por expertos en Real Estate para agencias en Argentina que quieren escalar sus ventas sin aumentar el estrés ni contratar más personal.</p>
+        <a href="#" style="position: relative; z-index: 2;" class="btn-primary" onclick="alert('¡Acá luego pondremos el LINK de tu propio InmoBot para que hables con los dueños!')" style="font-size: 1.2rem; padding: 18px 40px;">Solicitar Presupuesto por WhatsApp</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 InmoBot - Inteligencia Artificial para Real Estate. Córdoba, Argentina.</p>
+    </footer>
+
+    <script>
+        // Animación progresiva del chat (solo visual)
+        const chatbox = document.getElementById('chatbox');
+        const bubbles = document.querySelectorAll('.bubble');
+        bubbles.forEach(b => b.style.opacity = '0');
+
+        const observer = new IntersectionObserver(entries => {
+            if(entries[0].isIntersecting) {
+                let delay = 0;
+                bubbles.forEach((bubble) => {
+                    setTimeout(() => {
+                        bubble.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                        bubble.style.opacity = '1';
+                        bubble.style.transform = 'translateY(0)';
+                    }, delay);
+                    delay += 1000;
+                });
+                observer.disconnect();
+            }
+        });
+        observer.observe(chatbox);
+        
+        bubbles.forEach(b => b.style.transform = 'translateY(15px)');
+    </script>
+</body>
+</html>
